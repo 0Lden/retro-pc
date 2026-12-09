@@ -1,101 +1,92 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101812">
-<meta name="description" content="RETRO PC — интерактивный симулятор старого компьютера в браузере.">
-<title>RETRO PC — Old Computer Simulator</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#008080">
+<title>RETRO PC — Windows 95 Simulator</title>
 <style>
-:root{--bg:#090e0b;--panel:#111b14;--line:#31543a;--green:#b8f5c2;--bright:#78ed91;--muted:#77917d;--screen:#020804}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b3020 0,#090e0b 55%);color:var(--green);font:15px/1.5 "Courier New",monospace;min-height:100vh;padding:22px}
-.wrap{max-width:1000px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:16px}.logo{font-size:clamp(23px,5vw,36px);font-weight:bold;letter-spacing:4px;color:var(--bright);text-shadow:0 0 15px #48b75d}.sub,.muted{color:var(--muted);font-size:12px}.status{border:1px solid var(--line);border-radius:5px;padding:8px 12px;font-size:12px}.led{color:var(--bright)}
-.machine{border:1px solid #426b4a;background:linear-gradient(145deg,#17251a,#0d150f);border-radius:14px;padding:clamp(12px,3vw,24px);box-shadow:0 25px 70px #0009,inset 0 1px #ffffff12}.toolbar,.tabs,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}button,select{font:inherit;color:var(--green);background:#17291d;border:1px solid #497454;border-radius:5px;padding:9px 12px;cursor:pointer}button:hover,select:hover{background:#294630}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--bright);outline-offset:2px}.tab.active{background:#315c3a;color:#fff}.screen{background:var(--screen);border:4px solid #344d39;border-radius:7px;min-height:330px;padding:18px;box-shadow:inset 0 0 35px #15331c,0 5px 15px #0008;overflow:auto;color:#a6f2a9}.screen pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:inherit}.promptrow{display:flex;gap:9px;align-items:center;border-top:1px solid #24432c;margin-top:16px;padding-top:12px}.prompt{white-space:nowrap;color:var(--bright)}input{background:transparent;color:var(--green);border:0;outline:0;flex:1;min-width:40px;font:inherit}.panel{background:#101b15;border:1px solid var(--line);border-radius:7px;padding:16px}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{border:1px solid var(--line);border-radius:6px;padding:12px;background:#142018}.tile strong{display:block;color:var(--bright);font-size:18px}.story{white-space:pre-wrap;background:#020804;border:1px solid var(--line);padding:14px;min-height:170px;margin:12px 0}.choice{margin:4px 4px 4px 0}textarea{width:100%;resize:vertical;min-height:140px;background:#020804;color:#a6f2a9;border:1px solid var(--line);padding:12px;font:13px/1.5 "Courier New",monospace}.output{background:#020804;border:1px solid var(--line);padding:12px;min-height:85px;white-space:pre-wrap;overflow-wrap:anywhere}.footer{text-align:center;color:var(--muted);font-size:11px;margin:14px 0}.machinefoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:6px;background:#101b15;font-size:12px}
-@media(max-width:520px){body{padding:10px}.screen{min-height:300px;padding:12px}.toolbar select{flex:1}.promptrow{flex-wrap:wrap}.promptrow input{min-width:100px}}
-</style>
-</head>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:13px Tahoma,Arial,sans-serif;background:#008080;color:#111;overflow:hidden;user-select:none}
+.desktop{height:calc(100% - 34px);padding:14px;position:relative;background:linear-gradient(135deg,#087e7e,#006c70 55%,#00585d)}
+.icons{display:grid;grid-auto-flow:row;grid-template-columns:78px;gap:14px;width:90px}
+.icon{width:76px;min-height:75px;border:1px solid transparent;color:white;text-shadow:1px 1px #000;text-align:center;padding:5px 2px;cursor:pointer}
+.icon:hover,.icon.selected{background:#ffffff30;border:1px dotted #fff}
+.icon .glyph{font-size:30px;display:block;margin-bottom:5px;text-shadow:none}
+.icon span:last-child{line-height:1.2}
+.taskbar{height:34px;position:fixed;bottom:0;left:0;right:0;background:#c0c0c0;border-top:2px solid #fff;display:flex;align-items:center;padding:3px;gap:5px;z-index:1000;box-shadow:0 -1px #808080}
+.start{font-weight:bold;display:flex;align-items:center;gap:5px;padding:4px 9px;border:2px outset #fff;background:#c0c0c0;height:27px}
+.start:active,.taskbtn:active{border-style:inset}
+.start b{font-size:16px;color:#087e7e}
+.taskbtn{height:27px;min-width:120px;text-align:left;overflow:hidden;text-overflow:ellipsis;border:2px outset #fff;background:#c0c0c0;padding:3px 8px}
+.tray{margin-left:auto;border:2px inset #eee;padding:4px 8px;min-width:75px;text-align:center}
+.startmenu{position:fixed;bottom:34px;left:3px;width:220px;background:#c0c0c0;border:2px outset #fff;z-index:1100;box-shadow:2px 2px #333;display:none;padding:4px}
+.startmenu.open{display:block}
+.starthead{height:205px;background:linear-gradient(90deg,#777 0 34px,#c0c0c0 34px);display:flex;align-items:flex-end;padding:8px;color:white;font-weight:bold;writing-mode:vertical-rl;transform:none}
+.menuitems{position:absolute;left:43px;right:4px;top:5px}
+.menuitem{padding:9px 8px;cursor:pointer}.menuitem:hover{background:#000080;color:white}
+.sep{border-top:1px solid #888;border-bottom:1px solid white;margin:3px}
+.window{position:absolute;left:155px;top:75px;width:min(590px,calc(100vw - 175px));height:390px;background:#c0c0c0;border:2px outset #eee;box-shadow:2px 3px 7px #003d3d;z-index:10;display:flex;flex-direction:column;min-width:260px;min-height:170px}
+.window.max{left:3px!important;top:3px!important;width:calc(100% - 6px)!important;height:calc(100% - 40px)!important}
+.titlebar{height:25px;background:linear-gradient(90deg,#000080,#1084d0);color:white;font-weight:bold;padding:3px 5px;display:flex;align-items:center;justify-content:space-between;cursor:move;flex-shrink:0}
+.titlebar.inactive{background:linear-gradient(90deg,#777,#aaa)}
+.wincontrols{display:flex;gap:3px}.wincontrols button{width:19px;height:18px;padding:0;line-height:12px;font-weight:bold}
+.winbody{padding:10px;overflow:auto;flex:1}.menubar{display:flex;gap:16px;padding:3px 6px;border-bottom:1px solid #888;margin:-10px -10px 10px}
+button,.retrobtn{font:13px Tahoma,Arial;background:#c0c0c0;border:2px outset white;padding:5px 10px;color:#111;cursor:pointer}
+button:active{border-style:inset}
+.terminal{background:#050505;color:#57ff68;height:100%;padding:12px;font:14px "Courier New",monospace;overflow:auto;white-space:pre-wrap}
+.termrow{display:flex;gap:6px;margin-top:8px}.termrow input{background:#050505;color:#57ff68;border:0;outline:0;flex:1;font:14px "Courier New",monospace;min-width:50px}
+textarea.notepad{width:100%;height:100%;resize:none;border:2px inset #eee;background:white;font:14px "Courier New",monospace;padding:6px;outline:0}
+.painttools{display:flex;gap:6px;align-items:center;margin-bottom:7px;flex-wrap:wrap}.paintarea{width:100%;height:calc(100% - 42px);background:white;border:2px inset #eee;touch-action:none}
+.aboutgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.aboutgrid div{border:2px inset white;padding:10px}
+.hidden{display:none!important}
+@media(max-width:600px){.desktop{padding:7px}.icons{grid-template-columns:70px;gap:5px}.icon{width:68px}.window{left:82px;top:50px;width:calc(100vw - 90px);height:65vh}.taskbtn{min-width:65px}.startmenu{width:205px}}
+</style></head>
 <body>
-<div class="wrap">
-<header class="top">
- <div><div class="logo">RETRO_PC<span style="color:#77917d">.EXE</span></div><div class="sub">PERSONAL COMPUTER SIMULATOR · EST. 1995</div></div>
- <div class="status"><span class="led">● SYSTEM ONLINE</span><br><span id="clock">--:--:--</span></div>
-</header>
-<main class="machine">
- <div class="toolbar"><label class="muted" for="os">OPERATING SYSTEM:</label><select id="os"><option value="dos">MS-DOS 6.22</option><option value="win">Windows 95</option><option value="linux">Linux 1.2</option></select><button id="reboot">↻ REBOOT</button></div>
- <nav class="tabs" aria-label="Разделы"><button class="tab active" data-tab="terminal">TERMINAL</button><button class="tab" data-tab="games">GAMES</button><button class="tab" data-tab="js">JS LAB</button><button class="tab" data-tab="about">ABOUT</button></nav>
- <section id="terminal" class="screen">
-  <pre id="output">RETRO BIOS v1.95
-Copyright (C) 1995 RETRO COMPUTERS
-
-CPU: Intel 486 DX2
-RAM: 16 MB
-HDD: 540 MB
-
-Checking memory... OK
-Loading operating system...
-
-Starting MS-DOS 6.22...
-
-Welcome to RETRO_PC!
-Type HELP to see available commands.
-
-C:\&gt;</pre>
-  <div class="promptrow"><span id="prompt" class="prompt">C:\&gt;</span><input id="command" autocomplete="off" spellcheck="false" aria-label="Команда терминала" placeholder="Введите команду..."><button id="enter">ENTER ↵</button></div>
- </section>
- <section id="games" class="panel hidden"><h3 style="color:var(--bright)">╔══ TEXT ADVENTURES ══╗</h3><p class="muted">ВЫБЕРИ СВОЁ ПРИКЛЮЧЕНИЕ</p><button id="startgame">▶ THE LOST FLOPPY — Потерянная дискета</button><div id="story" class="story">Ты находишь старый компьютер.
-На столе лежит загадочная дискета.
-
-Что будешь делать?
-
-1. Вставить дискету.
-2. Осмотреть компьютер.
-3. Уйти.</div><div id="choices"><button class="choice" data-choice="1">1 — Вставить</button><button class="choice" data-choice="2">2 — Осмотреть</button><button class="choice" data-choice="3">3 — Уйти</button></div></section>
- <section id="js" class="panel hidden"><h3 style="color:var(--bright)">JS LAB — MODERN TECHNOLOGY</h3><p class="muted">Запускай небольшие JavaScript-примеры в изолированном iframe.</p><textarea id="code" spellcheck="false">console.log("Hello, 1995!");
-console.log(2026 - 1995);
-console.log([1, 2, 3].map(x => x * 2));</textarea><div class="actions" style="margin-top:10px"><button id="run">▶ RUN SCRIPT</button><button id="clearjs">CLEAR</button></div><div class="muted">OUTPUT:</div><div id="jsout" class="output">Ready to execute...</div></section>
- <section id="about" class="panel hidden"><h2 style="color:var(--bright)">ABOUT RETRO_PC</h2><p>Добро пожаловать в виртуальную машину времени!</p><p class="muted">Браузерный симулятор, вдохновлённый эпохой MS-DOS, Windows 95 и ранних Linux-дистрибутивов.</p><div class="grid"><div class="tile"><strong>486 DX2</strong><span class="muted">Virtual CPU</span></div><div class="tile"><strong>16 MB</strong><span class="muted">Virtual RAM</span></div><div class="tile"><strong>540 MB</strong><span class="muted">Virtual HDD</span></div><div class="tile"><strong>1995</strong><span class="muted">Time period</span></div></div></section>
- <div class="machinefoot"><span>CPU: 486 DX2</span><span>RAM: 16 MB</span><span id="sysstatus" class="led">READY</span></div>
-</main>
-<div class="footer">INSERT COIN TO CONTINUE YOUR JOURNEY · 1995–2026</div>
+<div class="desktop" id="desktop">
+ <div class="icons">
+  <div class="icon" data-open="computer"><span class="glyph">🖥️</span><span>My Computer</span></div>
+  <div class="icon" data-open="terminal"><span class="glyph">⌨️</span><span>MS-DOS Prompt</span></div>
+  <div class="icon" data-open="notepad"><span class="glyph">📝</span><span>Notepad</span></div>
+  <div class="icon" data-open="paint"><span class="glyph">🎨</span><span>Paint</span></div>
+  <div class="icon" data-open="games"><span class="glyph">🎮</span><span>Games</span></div>
+  <div class="icon" data-open="about"><span class="glyph">💾</span><span>About</span></div>
+ </div>
 </div>
+<div class="startmenu" id="startmenu"><div class="starthead">Windows 95</div><div class="menuitems">
+ <div class="menuitem" data-open="computer">🖥️ My Computer</div><div class="menuitem" data-open="terminal">⌨️ MS-DOS Prompt</div><div class="menuitem" data-open="notepad">📝 Notepad</div><div class="menuitem" data-open="paint">🎨 Paint</div><div class="menuitem" data-open="games">🎮 Games</div><div class="sep"></div><div class="menuitem" id="shutdown">⏻ Shut Down...</div>
+</div></div>
+<div class="taskbar"><button class="start" id="start"><b>⊞</b> Start</button><div id="taskbuttons" style="display:flex;gap:4px"></div><div class="tray"><span id="clock">--:--</span></div></div>
 <script>
 (()=>{
-const $=id=>document.getElementById(id);let os='dos',gameStep=0;
-const output=$('output'),input=$('command');
-function prompt(){ $('prompt').textContent=os==='linux'?'user@retro:~$':os==='win'?'C:\\WINDOWS>':'C:\\>'; }
-function print(s){output.textContent+='\\n'+s;output.parentElement.scrollTop=output.parentElement.scrollHeight}
-function showTab(name){['terminal','games','js','about'].forEach(n=>$(n).classList.toggle('hidden',n!==name));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(name==='terminal')input.focus()}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-function execute(raw){let c=raw.trim(),v=c.toLowerCase();if(!c)return;print($('prompt').textContent+' '+c);
-const files=os==='linux'?'Documents/  games/  readme.txt  bash.sh':'README.TXT  GAME.EXE  AUTOEXEC.BAT  CONFIG.SYS  WINDOWS/';
-if(v==='help'||v==='?')print('AVAILABLE COMMANDS:\\nHELP       - Show commands\\nDIR / LS   - List files\\nVER        - System version\\nDATE       - Current date\\nTIME       - Current time\\nCLS        - Clear screen\\nECHO TEXT  - Print text\\nWHOAMI     - Current user\\nMEM        - Memory info\\nTREE       - Directory tree\\nGAMES      - Open games\\nABOUT      - About this computer');
-else if(v==='dir'||v==='ls')print('Directory of C:\\\\\\n\\n'+files);
-else if(v==='ver')print(os==='dos'?'MS-DOS Version 6.22':os==='win'?'Microsoft Windows 95 [Version 4.00.950]':'Linux 1.2.13 (i486)');
-else if(v==='date')print(new Date().toLocaleDateString());
-else if(v==='time')print(new Date().toLocaleTimeString());
-else if(v==='cls')output.textContent='';
-else if(v.startsWith('echo '))print(c.slice(5));
-else if(v==='whoami')print(os==='linux'?'user':'C:\\\\USER\\\\GUEST');
-else if(v==='mem')print('Total memory: 16384 KB\\nAvailable memory: 12288 KB');
-else if(v==='tree')print('C:\\\\\\n├── WINDOWS\\n├── GAMES\\n│   └── QUEST.EXE\\n└── README.TXT');
-else if(v==='games'){showTab('games');return}
-else if(v==='about'){showTab('about');return}
-else print('Bad command or file name: '+c+'\\nType HELP for available commands.');
-print($('prompt').textContent);
+const desktop=document.getElementById('desktop'),start=document.getElementById('start'),menu=document.getElementById('startmenu'),taskbuttons=document.getElementById('taskbuttons');let z=20,instances={};
+const defs={
+ computer:{title:'My Computer',w:440,h:310,html:`<div class="menubar">File　 Edit　 View　 Help</div><h3>🖥️ My Computer</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center;padding:15px"><div>💾<br>3½ Floppy (A:)</div><div>💽<br>(C:) Hard Disk</div><div>🌐<br>Network</div><div>🖨️<br>Printers</div><div>⚙️<br>Control Panel</div><div>📁<br>Shared Files</div></div><p style="border-top:1px solid #888;padding-top:8px">System: RETRO PC · 486 DX2 · 16 MB RAM</p>`},
+ terminal:{title:'MS-DOS Prompt',w:570,h:350,html:`<div class="terminal" id="termout">Microsoft(R) Windows 95<br>(C)Copyright Microsoft Corp 1981-1995.<br><br>C:\\&gt; Type HELP for commands.<br></div><div class="termrow"><span>C:\\&gt;</span><input id="termin" autocomplete="off" aria-label="DOS command"></div>`},
+ notepad:{title:'Untitled - Notepad',w:560,h:370,html:`<div class="menubar">File　 Edit　 Search　 Help</div><textarea class="notepad" id="note" placeholder="Type something..."></textarea>`},
+ paint:{title:'Paint',w:590,h:410,html:`<div class="painttools"><label>Color <input type="color" id="paintcolor" value="#000000"></label><label>Brush <input type="range" id="brush" min="1" max="24" value="4"></label><button id="erase">Clear</button></div><canvas class="paintarea" id="paintcanvas"></canvas>`},
+ games:{title:'Games',w:440,h:330,html:`<div class="menubar">Games　 Help</div><h3>🎮 Retro Games</h3><p><b>THE LOST FLOPPY</b></p><p id="gamecopy">You find an old computer. A mysterious floppy disk lies on the desk. What will you do?</p><div style="display:flex;gap:6px;flex-wrap:wrap"><button data-choice="1">Insert disk</button><button data-choice="2">Inspect PC</button><button data-choice="3">Leave</button></div><p style="margin-top:20px">More games coming soon...</p>`},
+ about:{title:'About RETRO PC',w:400,h:300,html:`<h2>RETRO PC</h2><p>Windows 95-inspired browser desktop.</p><div class="aboutgrid"><div><b>CPU</b><br>486 DX2</div><div><b>RAM</b><br>16 MB</div><div><b>HDD</b><br>540 MB</div><div><b>Year</b><br>1995</div></div><p>This is a visual simulation, not a real Windows emulator.</p>`}
+};
+function openApp(id){menu.classList.remove('open');if(instances[id]){instances[id].style.display='flex';instances[id].style.zIndex=++z;return}const d=defs[id];if(!d)return;let win=document.createElement('section');win.className='window';win.style.width=`min(${d.w}px,calc(100vw - 95px))`;win.style.height=`min(${d.h}px,calc(100vh - 75px))`;win.style.zIndex=++z;win.innerHTML=`<div class="titlebar"><span>${d.title}</span><div class="wincontrols"><button data-min>_</button><button data-max>□</button><button data-close>×</button></div></div><div class="winbody">${d.html}</div>`;desktop.appendChild(win);instances[id]=win;
+let tb=document.createElement('button');tb.className='taskbtn';tb.textContent=d.title;tb.onclick=()=>{win.style.display=win.style.display==='none'?'flex':'none';win.style.zIndex=++z};taskbuttons.appendChild(tb);
+win.querySelector('[data-close]').onclick=()=>{win.remove();tb.remove();delete instances[id]};
+win.querySelector('[data-min]').onclick=()=>win.style.display='none';
+win.querySelector('[data-max]').onclick=()=>win.classList.toggle('max');
+win.addEventListener('pointerdown',()=>win.style.zIndex=++z);
+const bar=win.querySelector('.titlebar');let drag=null;
+bar.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON'||win.classList.contains('max'))return;drag={x:e.clientX-win.offsetLeft,y:e.clientY-win.offsetTop};bar.setPointerCapture(e.pointerId)});
+bar.addEventListener('pointermove',e=>{if(!drag)return;win.style.left=Math.max(0,e.clientX-drag.x)+'px';win.style.top=Math.max(0,e.clientY-drag.y)+'px'});
+bar.addEventListener('pointerup',()=>drag=null);
+if(id==='terminal'){const inp=win.querySelector('#termin'),out=win.querySelector('#termout');inp.focus();inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;let c=inp.value.trim(),v=c.toLowerCase();out.innerHTML+='C:\\&gt; '+c.replaceAll('<','&lt;')+'<br>';let safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');let response=v==='help'?'HELP, DIR, VER, CLS, ECHO, DATE, TIME, MEM':v==='dir'?'AUTOEXEC.BAT　 CONFIG.SYS　 GAMES　 WINDOWS':v==='ver'?'Windows 95 [Version 4.00.950]':v==='date'?new Date().toLocaleDateString():v==='time'?new Date().toLocaleTimeString():v==='mem'?'16384 KB total memory':v==='cls'?'':v.startsWith('echo ')?safe(c.slice(5)):'Bad command or file name.';if(v==='cls')out.innerHTML='';else out.innerHTML+=safe(response)+'<br>';out.innerHTML+='C:\\&gt; ';inp.value='';out.scrollTop=out.scrollHeight})}
+if(id==='notepad'){const note=win.querySelector('#note');note.value=localStorage.getItem('retro-notepad')||'';note.addEventListener('input',()=>localStorage.setItem('retro-notepad',note.value))}
+if(id==='paint'){const canvas=win.querySelector('#paintcanvas'),ctx=canvas.getContext('2d');function resize(){let r=canvas.getBoundingClientRect();let old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.max(1,r.width);canvas.height=Math.max(1,r.height);ctx.drawImage(old,0,0)}setTimeout(resize,30);let drawing=false;canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);ctx.beginPath();let r=canvas.getBoundingClientRect();ctx.moveTo(e.clientX-r.left,e.clientY-r.top)});canvas.addEventListener('pointermove',e=>{if(!drawing)return;let r=canvas.getBoundingClientRect();ctx.strokeStyle=win.querySelector('#paintcolor').value;ctx.lineWidth=win.querySelector('#brush').value;ctx.lineCap='round';ctx.lineTo(e.clientX-r.left,e.clientY-r.top);ctx.stroke()});canvas.addEventListener('pointerup',()=>drawing=false);win.querySelector('#erase').onclick=()=>ctx.clearRect(0,0,canvas.width,canvas.height)}
+if(id==='games'){let step=0;win.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{let n=+b.dataset.choice,copy=win.querySelector('#gamecopy');if(step===0&&n===1){copy.textContent='The disk loads! A secret archive appears. You found the lost floppy. YOU WIN!';step=1}else if(step===0&&n===2){copy.textContent='A label says PROPERTY OF THE FUTURE — 1995. Insert the disk to continue.'}else{copy.textContent='The computer screen fades. Game over — open Games again to restart.';step=1}})}
 }
-$('enter').onclick=()=>{execute(input.value);input.value='';input.focus()};input.addEventListener('keydown',e=>{if(e.key==='Enter')$('enter').click()});
-$('os').onchange=e=>{os=e.target.value;prompt();output.textContent='Booting '+$('os').selectedOptions[0].text+'...\\n\\nSystem ready.\\nType HELP to see commands.\\n\\n'+$('prompt').textContent;$('sysstatus').textContent='SYSTEM READY'};
-$('reboot').onclick=()=>{output.textContent='RETRO BIOS v1.95\\nMemory test: OK\\nDetecting disk... OK\\nLoading '+$('os').selectedOptions[0].text+'...\\n\\nSystem ready.\\n\\n'+$('prompt').textContent;$('sysstatus').textContent='REBOOTED'};
-const story=$('story');
-$('startgame').onclick=()=>{gameStep=0;story.textContent='Ты вставляешь дискету. Компьютер оживает.\\n\\nНа экране появляется сообщение:\\n"НАЙДИ ПАРОЛЬ. У ТЕБЯ ТРИ ПОПЫТКИ."\\n\\n1. Ввести 1995.\\n2. Ввести PASSWORD.\\n3. Извлечь дискету.'};
-const scenes=[
- {1:'Пароль принят! Ты попадаешь в секретный архив. Там три файла: SECRET.TXT, PHOTO.BMP и UNKNOWN.EXE.\\n\\n1. Открыть SECRET.TXT.\\n2. Запустить UNKNOWN.EXE.\\n3. Выключить ПК.',2:'На корпусе наклейка: "PROPERTY OF THE FUTURE". На обратной стороне написано: 1995.\\n\\n1. Вставить дискету.\\n2. Выключить компьютер.',3:'Ты уходишь. Компьютер самостоятельно печатает: "МЫ ЕЩЁ УВИДИМСЯ..."'},
- {1:'В SECRET.TXT написано: "Если ты читаешь это, путешествие удалось. Добро пожаловать в 1995 год!"\\n\\nПОБЕДА! Ты раскрыл тайну старого компьютера.',2:'Портал открывается! Экран мигает...\\n\\nПОБЕДА! Ты стал частью истории.',3:'Ты выключаешь компьютер. История закончена.'}
-];
-document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{let n=+b.dataset.choice;if(gameStep===0&&n===3){story.textContent=scenes[0][3];gameStep=2}else if(gameStep===0&&n===2){story.textContent=scenes[0][2];gameStep=1}else if(gameStep===0){story.textContent=scenes[0][1];gameStep=1}else if(gameStep===1){story.textContent=scenes[1][n];gameStep=2}else story.textContent='Нажми THE LOST FLOPPY, чтобы начать заново.'});
-$('run').onclick=()=>{const frame=document.createElement('iframe');frame.sandbox='allow-scripts';frame.style.display='none';document.body.appendChild(frame);let result=[];try{let w=frame.contentWindow;w.console.log=(...a)=>result.push(a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' '));w.console.error=(...a)=>result.push('ERROR: '+a.join(' '));let script=w.document.createElement('script');script.textContent='try{'+$('code').value+'\\n}catch(e){console.error(e.message)}';w.document.body.appendChild(script);$('jsout').textContent=result.join('\\n')||'Script executed. (No output)'}catch(e){$('jsout').textContent='Error: '+e.message}frame.remove()};
-$('clearjs').onclick=()=>{$('code').value='';$('jsout').textContent='Cleared.'};
-function clock(){$('clock').textContent=new Date().toLocaleTimeString()}clock();setInterval(clock,1000);
+start.onclick=()=>menu.classList.toggle('open');document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==start)menu.classList.remove('open')});
+document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('dblclick',()=>openApp(el.dataset.open)));
+document.querySelectorAll('.menuitem[data-open]').forEach(el=>el.addEventListener('click',()=>openApp(el.dataset.open)));
+document.querySelectorAll('.icon').forEach(el=>el.addEventListener('click',()=>{document.querySelectorAll('.icon').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')}));
+document.getElementById('shutdown').onclick=()=>{menu.classList.remove('open');alert('It is now safe to turn off your computer. Just kidding — welcome back!')};
+function clock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}clock();setInterval(clock,1000);
+openApp('computer');
 })();
-</script>
-</body></html>
+</script></body></html>
